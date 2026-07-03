@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>St. Pete Squeeze | Fresh Vibes & Community</title>
+    <style>
+        :root {
+            --coral: #FF6F61;
+            --flamingo: #FF8DA1;
+            --teal: #00A896;
+            --sand: #FDF6EC;
+            --sunshine: #F9C74F;
+            --dark-teal: #028090;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--sand);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--teal), var(--dark-teal));
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 10px;
+            background: linear-gradient(90deg, #FF0000, #FF7F00, #FFFF00, #00FF00, #0000FF, #4B0082, #9400D3);
+        }
+
+        .logo-area h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            text-shadow: 2px 2px var(--coral);
+            letter-spacing: 1px;
+        }
+
+        .tagline {
+            font-style: italic;
+            font-size: 1.2rem;
+            margin-top: 0.5rem;
+            color: var(--sunshine);
+            font-weight: 600;
+        }
+
+        nav {
+            background-color: white;
+            display: flex;
+            justify-content: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav a {
+            color: var(--dark-teal);
+            text-decoration: none;
+            padding: 1rem 1.5rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--coral);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        section {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 16px;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-left: 6px solid var(--flamingo);
+        }
+
+        section h2 {
+            color: var(--dark-teal);
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* About & Vibes */
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+        
+        .badge {
+            background-color: var(--sunshine);
+            color: #333;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 0.5rem;
+        }
+
+        /* Forms styling */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        @media (max-width: 768px) {
+            .form-group.full-width {
+                grid-column: span 1;
+            }
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #444;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #E0E0E0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--teal);
+        }
+
+        button {
+            background-color: var(--coral);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+            text-transform: uppercase;
+            width: 100%;
+        }
+
+        button:hover {
+            background-color: #ff5443;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        /* Photo Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            background-color: var(--sand);
+            border-radius: 12px;
+            overflow: hidden;
+            aspect-ratio: 1 / 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #888;
+            border: 2px dashed #DDD;
+            position: relative;
+            transition: transform 0.2s;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.02);
+        }
+
+        .gallery-placeholder {
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .gallery-placeholder span {
+            display: block;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        footer {
+            background-color: var(--dark-teal);
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 4rem;
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-area">
+            <h1>St. Pete Squeeze</h1>
+            <div class="tagline">Fresh Flavors • Island Vibes • Pure Community 🌴🌈</div>
+        </div>
+    </header>
+
+    <nav>
+        <a href="#about">Our Vibe</a>
+        <a href="#book">Book an Event</a>
+        <a href="#inquire">Drop a Line</a>
+        <a href="#photos">Snapshots</a>
+    </nav>
+
+    <div class="container">
+
+        <!-- About / Vibe Section -->
+        <section id="about">
+            <h2>Welcome to the Squeeze!</h2>
+            <div class="intro-grid">
+                <div>
+                    <p>We serve up fresh, vibrant flavors with a heavy side of local sunshine right here in St. Pete. As a locally rooted, LGBTQIA+ owned and operated pop-up, we're all about crafting inclusive spaces, supporting our neighborhood, and bringing those unbeatable laid-back island aesthetics to every spot we drop anchor.</p>
+                    <span class="badge">🏳️‍🌈 LGBTQIA+ Owned & Operated</span>
+                    <span class="badge">🌴 St. Pete Local</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Booking Form -->
+        <section id="book" style="border-left-color: var(--teal);">
+            <h2>Book Us For Your Next Event</h2>
+            <p style="margin-bottom: 1.5rem;">Want to bring the St. Pete Squeeze experience to your private party, market, or corporate gathering? Let us know the details below.</p>
+            
+            <form action="#" method="POST" class="form-grid">
+                <div class="form-group">
+                    <label for="book-name">Contact Name</label>
+                    <input type="text" id="book-name" name="name" required placeholder="Your name">
+                </div>
+                <div class="form-group">
+                    <label for="book-email">Email Address</label>
+                    <input type="email" id="book-email" name="email" required placeholder="you@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="book-date">Event Date</label>
+                    <input type="date" id="book-date" name="event_date" required>
+                </div>
+                <div class="form-group">
+                    <label for="event-type">Event Type</label>
+                    <select id="event-type" name="event_type">
+                        <option value="pop-up">Community Market / Pop-Up</option>
+                        <option value="private">Private Party / Celebration</option>
+                        <option value="corporate">Corporate Event</option>
+                        <option value="other">Other Unique Gathering</option>
+                    </select>
+                </div>
+                <div class="form-group full-width">
+                    <label for="book-details">Tell us about your event (Location, guest count, vibe)</label>
+                    <textarea id="book-details" name="details" rows="4" placeholder="Share the details so we can bring the perfect setup..."></textarea>
+                </div>
+                <div class="form-group full-width">
+                    <button type="submit">Submit Booking Request</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Inquiry Form -->
+        <section id="inquire" style="border-left-color: var(--sunshine);">
+            <h2>General Inquiries</h2>
+            <p style="margin-bottom: 1.5rem;">Have a question about our schedule, ingredients, or just want to chat collaboration? Drop your line here.</p>
+            
+            <form action="#" method="POST">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="inq-name">Name</label>
+                        <input type="text" id="inq-name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="inq-email">Email</label>
+                        <input type="email" id="inq-email" name="email" required>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="inq-msg">Message</label>
+                        <textarea id="inq-msg" name="message" rows="4" required placeholder="What's on your mind?"></textarea>
+                    </div>
+                    <div class="form-group full-width">
+                        <button type="submit" style="background-color: var(--dark-teal);">Send Message</button>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <!-- Photo Grid Section -->
+        <section id="photos" style="border-left-color: var(--dark-teal);">
+            <h2>Island Life Snapshots</h2>
+            <p style="margin-bottom: 1.5rem;">Catch us out in the wild! Here is a glimpse of our setups, happy faces, and sunny local pop-ups.</p>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <div class="gallery-placeholder">
+                        <span>🍍</span>
+                        <p>Sunny Setups</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-placeholder">
+                        <span>🌈</span>
+                        <p>Community Love</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-placeholder">
+                        <span>🍋</span>
+                        <p>Fresh Squeezed Action</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 St. Pete Squeeze. All Rights Reserved.</p>
+        <p style="font-size: 0.85rem; opacity: 0.8;">Made with love in St. Petersburg, Florida 🌴</p>
+    </footer>
+
+</body>
+</html>
